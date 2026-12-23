@@ -1,0 +1,112 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isEmailVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    // Super Admin: strictly verified arifislam9696@gmail.com
+    function isSuperAdmin() {
+      return isEmailVerified() && request.auth.token.email == 'arifislam9696@gmail.com';
+    }
+
+    // Admin: Super Admin or registered admin in /admins collection
+    function isAdmin() {
+      return isSuperAdmin() || (
+        isEmailVerified() && (
+          exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+          || (request.auth.token.email != null && exists(/databases/$(database)/documents/admins/$(request.auth.token.email)))
+        )
+      );
+    }
+
+    // 1. Private Student Records (Strictly Admin only - contains confidential PII)
+    match /students/{studentId} {
+      allow read, write: if isAdmin();
+    }
+
+    // 2. Public Student Directory (Read for public, Write for Admin only)
+    match /publicStudents/{studentId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // 3. Verified Hifz Graduates (Read for public, Write for Admin only)
+    match /hifzGraduates/{graduateId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // 4. Admission Inquiries (Public can submit inquiry, only Admin can read, update or delete)
+    match /admissionInquiries/{inquiryId} {
+      allow create: if isValidId(inquiryId)
+                    && request.resource.data.studentName is string
+                    && request.resource.data.studentName.size() <= 200
+                    && request.resource.data.guardianPhone is string
+                    && request.resource.data.guardianPhone.size() <= 50;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // 5. Official Notices (Read for public, Write for Admin only)
+    match /notices/{noticeId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // 6. Photo Gallery (Read for public, Write for Admin only)
+    match /galleryImages/{imageId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // 7. Site Settings & Institutional Info (Read for public, Write for Admin only)
+    match /siteSettings/{settingId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // 8. Assistant Muhtamims (Read for public, Write for Admin only)
+    match /assistantMuhtamims/{asstId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // 9. Activity Audit Logs (Admin only read & create, no delete)
+    match /activityLogs/{logId} {
+      allow read, create: if isAdmin();
+      allow update, delete: if false;
+    }
+
+    // 10. Administrators Collection (Read for Admin, Write strictly restricted to Super Admin)
+    match /admins/{adminId} {
+      allow read: if isAdmin();
+      allow write: if isSuperAdmin();
+    }
+
+    // Connection test document
+    match /test/{docId} {
+      allow read: if true;
+    }
+
+    // 11. Persistent Uploaded Images (Read for public, Write for Admin only)
+    match /uploadedImages/{imageId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Global Safety Net (Default Deny Catch-all)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

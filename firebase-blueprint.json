@@ -1,0 +1,510 @@
+{
+  "entities": {
+    "Admin": {
+      "title": "Admin",
+      "description": "Administrator profile with authorization level",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "Admin email address"
+        },
+        "role": {
+          "type": "string",
+          "description": "Role: superadmin or admin",
+          "enum": ["superadmin", "admin"]
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Creation timestamp"
+        },
+        "addedBy": {
+          "type": "string",
+          "description": "Email of the admin who granted access"
+        }
+      },
+      "required": ["email", "role"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Comprehensive private student record",
+      "type": "object",
+      "properties": {
+        "studentId": {
+          "type": "string",
+          "description": "Unique student identification code"
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Student full Bengali name"
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Photo URL or image data"
+        },
+        "bloodGroup": {
+          "type": "string",
+          "description": "Blood group"
+        },
+        "classOrDepartment": {
+          "type": "string",
+          "description": "Class or department name"
+        },
+        "fatherName": {
+          "type": "string",
+          "description": "Father's full name"
+        },
+        "motherName": {
+          "type": "string",
+          "description": "Mother's full name"
+        },
+        "guardianPhone": {
+          "type": "string",
+          "description": "Guardian contact phone number"
+        },
+        "fullAddress": {
+          "type": "string",
+          "description": "Complete residential address"
+        },
+        "admissionDate": {
+          "type": "string",
+          "description": "Date of admission"
+        },
+        "dob": {
+          "type": "string",
+          "description": "Date of birth"
+        },
+        "status": {
+          "type": "string",
+          "description": "Student current status",
+          "enum": ["active", "graduated", "inactive"]
+        },
+        "isHifzCompleted": {
+          "type": "boolean",
+          "description": "Whether student has completed Hifz"
+        },
+        "hifzCompletionYear": {
+          "type": "string",
+          "description": "Year of Hifz completion"
+        },
+        "achievementDetails": {
+          "type": "string",
+          "description": "Certificates or achievements"
+        },
+        "isPublicApproved": {
+          "type": "boolean",
+          "description": "Approved for public student directory"
+        },
+        "isCardApproved": {
+          "type": "boolean",
+          "description": "Approved for ID card generation"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Update timestamp"
+        }
+      },
+      "required": ["studentId", "fullName", "classOrDepartment", "guardianPhone", "status"]
+    },
+    "PublicStudent": {
+      "title": "PublicStudent",
+      "description": "Approved public directory projection excluding guardian PII",
+      "type": "object",
+      "properties": {
+        "studentId": {
+          "type": "string",
+          "description": "Unique student identifier"
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Student Bengali name"
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Student photograph URL"
+        },
+        "classOrDepartment": {
+          "type": "string",
+          "description": "Class or department"
+        },
+        "status": {
+          "type": "string",
+          "description": "Student status"
+        },
+        "isHifzCompleted": {
+          "type": "boolean",
+          "description": "Hifz completion status"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Last updated timestamp"
+        }
+      },
+      "required": ["studentId", "fullName", "classOrDepartment"]
+    },
+    "HifzGraduate": {
+      "title": "HifzGraduate",
+      "description": "Verified Quran Hifz graduate record",
+      "type": "object",
+      "properties": {
+        "studentId": {
+          "type": "string",
+          "description": "Student ID"
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Full name of Hafiz"
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Graduate photograph"
+        },
+        "completionYear": {
+          "type": "string",
+          "description": "Year of Hifz completion"
+        },
+        "certificateUrl": {
+          "type": "string",
+          "description": "Sanad or Certificate photograph"
+        },
+        "biography": {
+          "type": "string",
+          "description": "Short biography"
+        },
+        "isVerified": {
+          "type": "boolean",
+          "description": "Administrator verified flag"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Creation timestamp"
+        }
+      },
+      "required": ["fullName", "completionYear", "isVerified"]
+    },
+    "AdmissionInquiry": {
+      "title": "AdmissionInquiry",
+      "description": "Online admission inquiry submission",
+      "type": "object",
+      "properties": {
+        "studentName": {
+          "type": "string",
+          "description": "Prospective student full name"
+        },
+        "guardianName": {
+          "type": "string",
+          "description": "Father or guardian name"
+        },
+        "motherName": {
+          "type": "string",
+          "description": "Mother name"
+        },
+        "phone": {
+          "type": "string",
+          "description": "Contact phone number"
+        },
+        "address": {
+          "type": "string",
+          "description": "Full address"
+        },
+        "desiredDepartment": {
+          "type": "string",
+          "description": "Target class or department"
+        },
+        "previousMadrasa": {
+          "type": "string",
+          "description": "Previous education institute"
+        },
+        "message": {
+          "type": "string",
+          "description": "Additional inquiry details"
+        },
+        "status": {
+          "type": "string",
+          "description": "Inquiry review status",
+          "enum": ["pending", "reviewed", "approved", "rejected"]
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Submission timestamp"
+        }
+      },
+      "required": ["studentName", "guardianName", "phone", "address", "desiredDepartment"]
+    },
+    "Notice": {
+      "title": "Notice",
+      "description": "Official madrasa announcements and notices",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Notice title"
+        },
+        "content": {
+          "type": "string",
+          "description": "Notice body text"
+        },
+        "publishDate": {
+          "type": "string",
+          "description": "Date of notice"
+        },
+        "isImportant": {
+          "type": "boolean",
+          "description": "Marked as priority notice"
+        },
+        "isPublished": {
+          "type": "boolean",
+          "description": "Visible to public"
+        },
+        "expiryDate": {
+          "type": "string",
+          "description": "Expiry date"
+        },
+        "attachmentUrl": {
+          "type": "string",
+          "description": "Attachment download link"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Creation timestamp"
+        }
+      },
+      "required": ["title", "content", "publishDate"]
+    },
+    "GalleryImage": {
+      "title": "GalleryImage",
+      "description": "Categorized madrasa photo gallery item",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Image caption or title"
+        },
+        "category": {
+          "type": "string",
+          "description": "Gallery category",
+          "enum": ["building", "academic", "quran_recitation", "awards", "annual", "general"]
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "Image URL or data"
+        },
+        "caption": {
+          "type": "string",
+          "description": "Short explanation"
+        },
+        "orderIndex": {
+          "type": "number",
+          "description": "Sort order"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Upload date"
+        }
+      },
+      "required": ["title", "category", "imageUrl"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Configurable site content, history, mission, and contact information",
+      "type": "object",
+      "properties": {
+        "madrasaName": {
+          "type": "string",
+          "description": "Madrasa Bengali name"
+        },
+        "slogan": {
+          "type": "string",
+          "description": "Official slogan"
+        },
+        "location": {
+          "type": "string",
+          "description": "Location address"
+        },
+        "phone": {
+          "type": "string",
+          "description": "Madrasa phone number"
+        },
+        "whatsapp": {
+          "type": "string",
+          "description": "WhatsApp contact"
+        },
+        "email": {
+          "type": "string",
+          "description": "Contact email"
+        },
+        "history": {
+          "type": "string",
+          "description": "Madrasa history"
+        },
+        "mission": {
+          "type": "string",
+          "description": "Mission statement"
+        },
+        "vision": {
+          "type": "string",
+          "description": "Vision statement"
+        },
+        "principalMessage": {
+          "type": "string",
+          "description": "Message from the principal"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Last updated"
+        }
+      },
+      "required": ["madrasaName"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Audit trail for sensitive admin operations",
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "description": "Action performed"
+        },
+        "adminEmail": {
+          "type": "string",
+          "description": "Admin email who executed the action"
+        },
+        "details": {
+          "type": "string",
+          "description": "Details of the action"
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "Execution timestamp"
+        }
+      },
+      "required": ["action", "adminEmail", "timestamp"]
+    },
+    "AssistantMuhtamim": {
+      "title": "AssistantMuhtamim",
+      "description": "Assistant and Naib Muhtamim profile",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Full name"
+        },
+        "designation": {
+          "type": "string",
+          "description": "Designation"
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Photo URL"
+        },
+        "qualifications": {
+          "type": "string",
+          "description": "Educational qualifications"
+        },
+        "bio": {
+          "type": "string",
+          "description": "Biography and responsibilities"
+        },
+        "phone": {
+          "type": "string",
+          "description": "Phone number"
+        },
+        "orderIndex": {
+          "type": "number",
+          "description": "Display order"
+        },
+        "isPublished": {
+          "type": "boolean",
+          "description": "Published status"
+        }
+      },
+      "required": ["name", "designation"]
+    },
+    "UploadedImage": {
+      "title": "UploadedImage",
+      "description": "Permanently stored optimized image asset",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique image asset identifier"
+        },
+        "dataUrl": {
+          "type": "string",
+          "description": "Base64 data URI of the image"
+        },
+        "category": {
+          "type": "string",
+          "description": "Category: muhtamim, assistant, committee, banner, general"
+        },
+        "contentType": {
+          "type": "string",
+          "description": "MIME type"
+        },
+        "uploadedBy": {
+          "type": "string",
+          "description": "Admin email who uploaded"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Upload timestamp"
+        }
+      },
+      "required": ["id", "dataUrl", "category"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": "Admin",
+      "description": "Administrator list with access roles"
+    },
+    "/students/{studentId}": {
+      "schema": "Student",
+      "description": "Private student records accessible only by authenticated admins"
+    },
+    "/publicStudents/{studentId}": {
+      "schema": "PublicStudent",
+      "description": "Public approved student directory items without private PII"
+    },
+    "/hifzGraduates/{graduateId}": {
+      "schema": "HifzGraduate",
+      "description": "Verified Hifz-ul-Quran graduates gallery"
+    },
+    "/admissionInquiries/{inquiryId}": {
+      "schema": "AdmissionInquiry",
+      "description": "Submitted admission inquiries from prospective students"
+    },
+    "/notices/{noticeId}": {
+      "schema": "Notice",
+      "description": "Official announcements and notices"
+    },
+    "/galleryImages/{imageId}": {
+      "schema": "GalleryImage",
+      "description": "Categorized institution photo gallery"
+    },
+    "/siteSettings/{settingId}": {
+      "schema": "SiteSettings",
+      "description": "Dynamic madrasa content and contact configurations"
+    },
+    "/assistantMuhtamims/{asstId}": {
+      "schema": "AssistantMuhtamim",
+      "description": "Assistant muhtamim profiles published for public view"
+    },
+    "/activityLogs/{logId}": {
+      "schema": "ActivityLog",
+      "description": "Audit trail of admin operations"
+    },
+    "/uploadedImages/{imageId}": {
+      "schema": "UploadedImage",
+      "description": "Dedicated persistent image assets store"
+    }
+  }
+}
